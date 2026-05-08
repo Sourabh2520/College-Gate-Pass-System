@@ -65,7 +65,19 @@ git clone https://github.com/Sourabh2520/College-Gate-Pass-System.git
 * Run the project
 
   
+
+  ## 📸 Project Screenshots
+
+Screenshots of the project UI will be added soon.
 ---
+
+## 🤝 Contribution
+
+Contributions are welcome! Feel free to fork this repository and submit pull requests.
+
+## 📚 Learning Outcome
+
+This project helped in understanding Java web development, database connectivity, and servlet-based backend architecture.
 
 ## 🔐 Note
 
