@@ -1,83 +1,270 @@
-# 🎓 College Gate Pass System
+# 🎓 Secure Web-Based Multi-Level Leave Management and Gate Pass System
 
-## 📌 Project Overview
-
-The **College Gate Pass System** is a web-based application developed to manage and track student gate pass requests efficiently. It helps automate the manual process of issuing gate passes and ensures proper authorization and record keeping.
+A full-stack web application developed for academic institutions to manage student leave requests and gate pass approvals securely and efficiently. The system supports **multi-level approval workflows**, **role-based authentication**, and centralized leave management.
 
 ---
 
-## 🚀 Features
+## 📁 Project Structure
 
-* 📝 Student can apply for gate pass
-* 👨‍🏫 Admin can approve/reject requests
-* 📊 Track all gate pass records
-* 🔐 Secure login system
-* ⏱️ Real-time request status
-
----
-
-## 🛠️ Technologies Used
-
-* **Java (J2EE)**
-* **JSP & Servlet**
-* **MySQL Database**
-* **HTML, CSS, JavaScript**
-* **Apache Tomcat Server**
-* **NetBeans IDE**
-
----
-
-## 📂 Project Structure
-
+```text
+gatepass-management-system/
+├── backend/                         # Java backend application
+│   ├── src/main/java/com/gatepass/
+│   │   ├── controller/
+│   │   │   ├── AuthController.java
+│   │   │   ├── LeaveController.java
+│   │   │   └── GatePassController.java
+│   │   ├── service/
+│   │   │   ├── LeaveService.java
+│   │   │   ├── GatePassService.java
+│   │   │   └── UserService.java
+│   │   ├── repository/
+│   │   │   ├── LeaveRepository.java
+│   │   │   ├── UserRepository.java
+│   │   │   └── GatePassRepository.java
+│   │   ├── entity/
+│   │   │   ├── LeaveRequest.java
+│   │   │   ├── GatePass.java
+│   │   │   └── User.java
+│   │   ├── config/
+│   │   │   └── DatabaseConfig.java
+│   │   └── exception/
+│   │       ├── ResourceNotFoundException.java
+│   │       └── GlobalExceptionHandler.java
+│   ├── src/main/resources/
+│   │   └── application.properties
+│   └── pom.xml
+│
+├── frontend/                        # Frontend UI
+│   ├── index.html
+│   ├── css/
+│   ├── js/
+│   └── assets/
+│
+├── database/
+│   └── gatepass_db.sql
+│
+└── README.md
 ```
-GatePass1/
-│── src/              # Java source files
-│── web/              # JSP, HTML files
-│── nbproject/        # NetBeans configuration
-│── build.xml         # Build file
+
+---
+
+## ⚙️ Tech Stack
+
+| Layer      | Technology                  |
+|------------|-----------------------------|
+| Backend    | Java, JDBC, Servlet/JSP     |
+| Frontend   | HTML, CSS, JavaScript       |
+| Database   | MySQL                       |
+| Server     | Apache Tomcat               |
+| IDE        | Eclipse IDE                 |
+| Version Control | Git & GitHub          |
+
+---
+
+## 🔐 System Roles
+
+| Role      | Responsibilities |
+|------------|------------------|
+| Student    | Apply for leave and gate pass |
+| Faculty    | Approve or reject leave requests |
+| Admin      | Manage users and monitor records |
+
+---
+
+## ✨ Features
+
+- Student Leave Request Management
+- Multi-Level Approval Workflow
+- Secure Login Authentication
+- Gate Pass Generation
+- Leave Status Tracking
+- Role-Based Access Control
+- Admin Dashboard
+- Database Integration
+- Responsive User Interface
+
+---
+
+## 🗃️ Step 1 — MySQL Database Setup
+
+### Create Database
+
+```sql
+CREATE DATABASE gatepass_db;
+USE gatepass_db;
+```
+
+### Import SQL File
+
+```sql
+SOURCE /path/to/gatepass_db.sql;
+```
+
+Or import the SQL file using MySQL Workbench.
+
+### Database Configuration
+
+Update database credentials in:
+
+```properties
+src/main/resources/application.properties
+```
+
+```properties
+db.url=jdbc:mysql://localhost:3306/gatepass_db
+db.username=root
+db.password=your_password
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## 🚀 Step 2 — Running the Backend
 
-### 1️⃣ Clone the repository
+### Prerequisites
 
+- Java 8 or above
+- Apache Tomcat
+- MySQL Server
+- Eclipse IDE
+
+### Steps
+
+```bash
+# Clone the repository
+git clone https://github.com/your-username/gatepass-management-system.git
+
+# Open project in Eclipse
+# Configure Apache Tomcat
+# Run the project on server
 ```
-git clone https://github.com/Sourabh2520/College-Gate-Pass-System.git
+
+Backend will start on:
+
+```text
+http://localhost:8080/
 ```
-
-### 2️⃣ Open in NetBeans
-
-* Open NetBeans IDE
-* Click on "Open Project"
-* Select the project folder
-
-### 3️⃣ Setup Database
-
-* Create MySQL database
-* Import SQL file (if available)
-* Update DB credentials in project
-
-### 4️⃣ Run Project
-
-* Deploy on Apache Tomcat Server
-* Run the project
-
-  
----
-
-## 🔐 Note
-
-Sensitive data such as API keys and credentials are not included in this repository for security reasons.
 
 ---
 
-## 📈 Future Enhancements
+## 🖥️ Frontend Pages
 
-* 📱 Mobile responsive UI
-* 📧 Email notification system
-* 📊 Advanced analytics dashboard
+| Page | Description |
+|------|-------------|
+| Login Page | User authentication |
+| Student Dashboard | Apply for leave and gate pass |
+| Faculty Dashboard | Review requests |
+| Admin Dashboard | Manage records and users |
+
+---
+
+## 🔄 System Workflow
+
+```text
+Student Request
+      │
+      ▼
+Faculty Verification
+      │
+      ▼
+Admin Approval
+      │
+      ▼
+Gate Pass Generated
+```
+
+---
+
+## 🛡️ Security Features
+
+- Secure Authentication System
+- Session Management
+- Role-Based Authorization
+- Input Validation
+- Database Security
+
+---
+
+## 📡 Main Modules
+
+### Student Module
+
+- Apply for leave
+- Request gate pass
+- View leave history
+- Track approval status
+
+### Faculty Module
+
+- Approve or reject requests
+- Add remarks/comments
+- Verify student applications
+
+### Admin Module
+
+- Manage users
+- Monitor leave records
+- Generate reports
+- Control access permissions
+
+---
+
+## 🧠 Project Objectives
+
+- Digitize leave management process
+- Reduce manual paperwork
+- Improve approval efficiency
+- Enhance institutional security
+- Provide centralized management
+
+---
+
+## 🐛 Troubleshooting
+
+### Database Connection Error
+
+- Verify MySQL server is running
+- Check database credentials
+- Ensure `gatepass_db` exists
+
+### Server Not Starting
+
+- Check Tomcat server configuration
+- Ensure port 8080 is available
+
+### JSP Pages Not Loading
+
+- Verify deployment descriptor (`web.xml`)
+- Check Tomcat deployment status
+
+---
+
+## 📦 Future Enhancements
+
+- Email Notifications
+- SMS Alerts
+- QR-Based Gate Pass
+- Mobile Application
+- Cloud Deployment
+- AI-Based Approval Analytics
+
+---
+
+## 📚 Research Publication
+
+This project was published as a research paper titled:
+
+**“Design and Implementation of a Secure Web-Based Multi-Level Leave Management and Gate Pass System for Academic Institution”**
+
+Published in:
+
+**IJSART – International Journal for Scientific Research and Technology**
+
+---
+
+## 📸 Screenshots
+
+
 
 ---
 
@@ -85,10 +272,16 @@ Sensitive data such as API keys and credentials are not included in this reposit
 
 **Sourabh Rajput**
 
-* GitHub: https://github.com/Sourabh2520
+Java Backend Developer
 
 ---
 
-## ⭐ Support
+## 🔗 GitHub Repository
 
-If you like this project, give it a ⭐ on GitHub!
+https://github.com/your-username/gatepass-management-system
+
+---
+
+## 📝 License
+
+This project is developed for educational and academic purposes.
